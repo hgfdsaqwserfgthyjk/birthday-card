@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  background: black;
+  overflow: hidden;
+  font-family: Arial;
+  text-align: center;
+}
+
+/* LOCK SCREEN */
+#lockScreen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: black;
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+}
+
+/* Hearts */
+.heart {
+  position: absolute;
+  bottom: -20px;
+  color: red;
+  animation: floatUp 5s linear infinite;
+}
+@keyframes floatUp {
+  0% { transform: translateY(0); opacity: 1; }
+  100% { transform: translateY(-100vh); opacity: 0; }
+}
+
+/* Envelope */
+#envelope {
+  position: absolute;
+  top: 40%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 120px;
+  height: 80px;
+  background: white;
+  cursor: pointer;
+}
+#flap {
+  position: absolute;
+  border-left: 60px solid transparent;
+  border-right: 60px solid transparent;
+  border-bottom: 40px solid red;
+  transform-origin: top;
+  transition: transform 0.6s;
+}
+#envelope.open #flap {
+  transform: rotateX(180deg);
+}
+
+/* Message */
+#message {
+  display: none;
+  font-size: 20px;
+  white-space: pre-line;
+  background: #fff8e7;
+  color: #333;
+  padding: 20px;
+  border-radius: 15px;
+  width: 80%;
+  margin: 80px auto;
+}
+
+/* Photos */
+.photo {
+  position: absolute;
+  width: 120px;
+  border-radius: 10px;
+  display: none;
+}
+
+/* CD */
+#musicBox {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: none;
+  color: white;
+}
+#disc {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: url('cover.jpg') center/cover no-repeat;
+  border: 3px solid #222;
+  cursor: pointer;
+}
+#disc.playing {
+  animation: spin 3s linear infinite;
+}
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Lyrics */
+#lyricsBox {
+  position: absolute;
+  bottom: 20px;
+  width: 100%;
+  color: white;
+  font-size: 18px;
+  text-align: center;
+}
+
+/* Final */
+#finalMsg {
+  display: none;
+  position: absolute;
+  top: 50%;
+  width: 100%;
+  transform: translateY(-50%);
+  font-size: 24px;
+  color: white;
+  opacity: 0;
+  transition: opacity 2s;
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOCK -->
+<div id="lockScreen">
+  <h2>Enter Password 🎁</h2>
+  <input type="password" id="passInput">
+  <button onclick="checkPass()">Unlock</button>
+  <p id="wrong"></p>
+</div>
+
+<!-- ENVELOPE -->
+<div id="envelope" onclick="openCard()">
+  <div id="flap"></div>
+</div>
+
+<!-- MESSAGE -->
+<div id="message"></div>
+
+<!-- PHOTOS -->
+<img src="photo1.jpg" class="photo" id="p1" style="top:10%; left:10%;">
+<img src="photo2.jpg" class="photo" id="p2" style="top:60%; left:20%;">
+<img src="photo3.jpg" class="photo" id="p3" style="top:30%; left:70%;">
+<img src="photo4.jpg" class="photo" id="p4" style="top:50%; left:50%;">
+
+<!-- MUSIC -->
+<div id="musicBox">
+  <div id="disc" onclick="playMusic()"></div>
+  <p style="font-size:12px;">The song reminds me of u 🎶</p>
+</div>
+
+<audio id="song" src="Drake - One Dance.mp3"></audio>
+
+<!-- LYRICS -->
+<div id="lyricsBox"></div>
+
+<!-- FINAL -->
+<div id="finalMsg"></div>
+
+<script>
+
+// SETTINGS
+let correctPassword = "1206";
+let name = "HerName";
+
+// Password
+function checkPass() {
+  let val = document.getElementById("passInput").value;
+  if (val === correctPassword) {
+    document.getElementById("lockScreen").style.display = "none";
+  } else {
+    document.getElementById("wrong").innerText = "Wrong password 😏";
+  }
+}
+
+// Typing
+function typeText(el, text, speed = 50) {
+  el.innerHTML = "";
+  let i = 0;
+  function type() {
+    if (i < text.length) {
+      el.innerHTML += text.charAt(i);
+      i++;
+      setTimeout(type, speed);
+    }
+  }
+  type();
+}
+
+// Lyrics typing
+function typeLyrics(text, speed = 60) {
+  let box = document.getElementById("lyricsBox");
+  box.innerHTML = "";
+  let i = 0;
+  function typing() {
+    if (i < text.length) {
+      box.innerHTML += text.charAt(i);
+      i++;
+      setTimeout(typing, speed);
+    }
+  }
+  typing();
+}
+
+// Hearts
+setInterval(() => {
+  let h = document.createElement("div");
+  h.className = "heart";
+  h.innerHTML = "❤️";
+  h.style.left = Math.random() * 100 + "vw";
+  document.body.appendChild(h);
+  setTimeout(() => h.remove(), 5000);
+}, 300);
+
+// Open card
+function openCard() {
+  let env = document.getElementById("envelope");
+  env.classList.add("open");
+  setTimeout(()=> env.style.display = "none",600);
+
+  let msg = document.getElementById("message");
+  msg.style.display = "block";
+  typeText(msg, "Happy Birthday " + name + " ❤️\nYou’re special 😌");
+
+  document.getElementById("p1").style.display = "block";
+  document.getElementById("p2").style.display = "block";
+  document.getElementById("p3").style.display = "block";
+  document.getElementById("p4").style.display = "block";
+
+  document.getElementById("musicBox").style.display = "block";
+
+  setTimeout(showFinal,8000);
+}
+
+// Music + lyrics
+function playMusic(){
+  let s = document.getElementById("song");
+  let d = document.getElementById("disc");
+
+  s.play();
+  d.classList.add("playing");
+
+  typeLyrics("This song reminds me of you… every time 😌❤️");
+}
+
+// Final
+function showFinal(){
+  let f = document.getElementById("finalMsg");
+  f.style.display = "block";
+  f.style.opacity = 1;
+  typeText(f, "Still wondering how one person can be this beautiful… " + name + " 😌",60);
+}
+
+</script>
+
+</body>
+</html>
